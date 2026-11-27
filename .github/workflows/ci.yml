@@ -8,19 +8,20 @@ on:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-26
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 1
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: react/package.json
       - name: tests
         run: make -C tests
-      - name: enable pnpm
-        run: corepack enable
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: react/package.json
       - name: install React dependencies
         run: make -C react install
       - name: check React application
