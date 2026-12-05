@@ -12,6 +12,14 @@ make install
 make dev
 ```
 
+## Format and check
+
+```shell
+make format  # Apply Prettier formatting
+make lint    # Run ESLint
+make check   # Check formatting, lint, run tests, type-check, and build
+```
+
 ## Update dist files
 
 ```shell

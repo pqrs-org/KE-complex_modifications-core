@@ -1,0 +1,5 @@
+/dist/
+/build/
+/coverage/
+/.pnpm-store/
+/pnpm-lock.yaml

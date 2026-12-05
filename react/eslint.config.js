@@ -1,47 +1,32 @@
+import reactPlugin from "@eslint-react/eslint-plugin";
 import js from "@eslint/js";
-import tsParser from "@typescript-eslint/parser";
 import tsPlugin from "@typescript-eslint/eslint-plugin";
-import reactPlugin from "eslint-plugin-react";
+import { defineConfig, globalIgnores } from "eslint/config";
 import reactHooksPlugin from "eslint-plugin-react-hooks";
 import globals from "globals";
 
-export default [
+export default defineConfig(
+  globalIgnores(["dist/", "build/", "coverage/", ".pnpm-store/"]),
   js.configs.recommended,
   {
+    files: ["**/*.{ts,tsx}"],
+    extends: [tsPlugin.configs["flat/recommended"]],
+  },
+  {
     files: ["src/**/*.{ts,tsx}"],
-    languageOptions: {
-      parser: tsParser,
-      parserOptions: {
-        ecmaVersion: "latest",
-        sourceType: "module",
-        ecmaFeatures: {
-          jsx: true,
-        },
-      },
-      globals: {
-        ...globals.browser,
-        ...globals.es2021,
-      },
-    },
-    settings: {
-      react: {
-        version: "detect",
-      },
-    },
-    plugins: {
-      "@typescript-eslint": tsPlugin,
-      react: reactPlugin,
-      "react-hooks": reactHooksPlugin,
-    },
+    extends: [
+      reactPlugin.configs["recommended-typescript"],
+      reactHooksPlugin.configs.flat.recommended,
+    ],
+    languageOptions: { globals: globals.browser },
     rules: {
-      ...tsPlugin.configs.recommended.rules,
-      ...reactPlugin.configs.recommended.rules,
-      ...reactHooksPlugin.configs.recommended.rules,
-      "react/react-in-jsx-scope": "off",
-      "react/jsx-uses-react": "off",
+      "@eslint-react/no-array-index-key": "off",
+      "@eslint-react/no-use-context": "off",
+      "@eslint-react/use-state": "off",
     },
   },
   {
-    ignores: ["dist", "node_modules"],
+    files: ["*.config.{js,ts}"],
+    languageOptions: { globals: globals.node },
   },
-];
+);
